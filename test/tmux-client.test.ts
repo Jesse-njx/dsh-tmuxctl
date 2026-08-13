@@ -71,8 +71,8 @@ test('no server running renders as an empty list, not an error', async () => {
 
 test('a missing tmux binary surfaces as a clear error, not an empty list', async () => {
   const executor: ShellExecutor = async (command) => {
-    // Run with a PATH that does NOT contain the mock → /bin/sh reports 127.
-    const result = runMock(command, { env: { PATH: '/usr/bin:/bin' } });
+    // A PATH with no tmux at all: the shell reports "command not found" (127).
+    const result = runMock(command, { env: { PATH: '/nonexistent-bin' } });
     return {
       exitCode: result.status,
       signal: null,
