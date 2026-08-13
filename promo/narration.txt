@@ -1,0 +1,39 @@
+dsh-tmuxctl — 60-second promo · narration
+==========================================
+Read aloud while advancing slides. Total ≈ 1 minute (about 8 seconds
+per slide). Advance on the slide marker.
+
+[S1 · 0:00–0:08 · title]
+Meet dsh-tmuxctl: the control plane for tmux.
+Your agent doesn't just name your open panes — it drives them.
+
+[S2 · 0:08–0:16 · the problem]
+You keep a wall of panes: servers, log tails, REPLs, build watchers.
+Today your agent can only spawn throwaway shells of its own —
+it sees your grid, but can't touch your work.
+
+[S3 · 0:16–0:24 · the addressable grid]
+tmux_list turns that grid into an addressable surface:
+every session, window layout, and pane — target, %paneId, current
+command, active flag. Machine-readable, never table-scraped.
+
+[S4 · 0:24–0:32 · drive and capture]
+tmux_send_keys types literal text into any pane — never interpreted
+as a key-name. tmux_capture reads it back. tmux_split and tmux_swap
+rearrange it. Run this in that pane.
+
+[S5 · 0:32–0:40 · watch mode]
+tmux_watch is the durable "run this, tell me when it's done":
+a background job that finishes when the command returns to the shell
+or a pattern matches, and injects the tail as context for your next
+turn. tmux owns the process — it survives restarts.
+
+[S6 · 0:40–0:48 · safety]
+Safety is the default: never touch a pane you didn't create without
+a named target, send-keys is always literal, and kills need confirm
+plus approval — fail closed.
+
+[S7 · 0:48–0:56 · install]
+One command and it's yours.
+Every terminal you already have open
+becomes a surface your agent can work.

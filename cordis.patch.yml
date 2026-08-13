@@ -1,0 +1,19 @@
+# dsh-tmuxctl bundle layer: registers the tmux control plane — the eight
+# tmux_* tools, the destructive-op approval gate, and the `tmux/capture`
+# snapshot events the client half renders as collapsed pane cards. Users
+# compose this bundle into a profile and override `socket` /
+# `requireExplicitTarget` / `approval` / `panePollMs` / `watchTimeoutMin`
+# from their own profile patch.
+- insert:
+    - id: dsh-tmuxctl
+      name: '@dsh-tmuxctl/bundle'
+      config:
+        enabled: true
+        socket: default
+        requireExplicitTarget: true
+        approval:
+          - kill-server
+          - kill-session
+          - kill-window
+        panePollMs: 2000
+        watchTimeoutMin: 120

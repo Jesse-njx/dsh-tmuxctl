@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install tmux (integration tests)
+        run: sudo apt-get update && sudo apt-get install -y tmux
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build
+        run: pnpm build
+
+      - name: Test
+        run: pnpm test
+
+      - name: Verify the client bundle registers under the package id
+        run: |
+          grep -q 'id: "@dsh-tmuxctl/bundle"' lib/client.js
+          grep -q 'window.__ModuleLoader__.load' lib/client.js
+
+      - name: Verify the packed tarball
+        run: |
+          pnpm pack
+          tar -tzf dsh-tmuxctl-bundle-0.1.0.tgz | grep -q 'package/cordis.patch.yml'
+          tar -tzf dsh-tmuxctl-bundle-0.1.0.tgz | grep -q 'package/lib/client.js'
+          tar -tzf dsh-tmuxctl-bundle-0.1.0.tgz | grep -q 'package/README.md'

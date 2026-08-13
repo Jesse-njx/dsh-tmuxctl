@@ -1,0 +1,17 @@
+node_modules/
+*.tsbuildinfo
+*.tgz
+.DS_Store
+*.log
+.dsh/
+.dsh-home/
+.pnpm-store/
+.brew-cache/
+.brew-logs/
+.brew-tmp/
+
+# lib/ is COMMITTED on purpose: installing this bundle from GitHub
+# (github:Jesse-njx/dsh-tmuxctl) must not require a build step. Only
+# rebuild artifacts are ignored.
+lib/*.map
+lib/**/*.map
